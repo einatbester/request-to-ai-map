@@ -9,7 +9,7 @@ The numbers come from `scripts/size_requests.py`.
 | Employment certificates | 20.00 | 8 | low | AI end to end | Clear rules, low risk, and enough work to justify setup. |
 | Leave balance questions | 20.00 | 5 | low | move to self-service | Requesters can complete this low-risk task directly. |
 | Contract changes | 20.00 | 40 | high | keep with people | A mistake would have serious consequences. |
-| Onboarding checklists | 18.00 | 12 | low | keep with people | The current workload is below the minimum for full automation. |
+| Onboarding checklists | 18.00 | 12 | low | AI drafts, human approves | The rules are clear, but the workload is below the minimum for full automation. |
 | Workplace accommodation requests | 12.83 | 55 | high | keep with people | A mistake would have serious consequences. |
 | Address changes | 12.00 | 4 | low | move to self-service | Requesters can complete this low-risk task directly. |
 | Visa letters | 10.00 | 30 | high | keep with people | A mistake would have serious consequences. |
@@ -27,17 +27,20 @@ Start with the largest low-risk workloads that have a change to pilot.
 - Employment certificates - AI end to end
 - Leave balance questions - move to self-service
 
-### Later
+### Later changes
 
 - Payroll questions - AI drafts, human approves
-- Contract changes - keep with people
-- Onboarding checklists - keep with people
-- Workplace accommodation requests - keep with people
+- Onboarding checklists - AI drafts, human approves
 - Address changes - move to self-service
-- Visa letters - keep with people
 - Policy acknowledgements - move to self-service
 - Corrections to personal records - AI drafts, human approves
 - Role and team directory questions - move to self-service
+
+### No change planned
+
+- Contract changes
+- Workplace accommodation requests
+- Visa letters
 
 ## What to track
 

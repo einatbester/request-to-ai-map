@@ -11,6 +11,7 @@ from pathlib import Path
 
 AI_END_TO_END_MIN_HOURS = 20
 FIRST_VERSION_LIMIT = 3
+KEEP_WITH_PEOPLE = "keep with people"
 
 LEVELS = {"low", "medium", "high"}
 YES_NO = {"yes", "no"}
@@ -32,16 +33,19 @@ class Request:
 
 def recommend(rule_based, needs_judgement, risk, self_service, hours):
     if risk == "high":
-        return "keep with people", "A mistake would have serious consequences."
+        return KEEP_WITH_PEOPLE, "A mistake would have serious consequences."
     if risk == "low" and not needs_judgement and self_service:
         return "move to self-service", "Requesters can complete this low-risk task directly."
     if risk == "low" and not needs_judgement and rule_based == "high":
         if hours >= AI_END_TO_END_MIN_HOURS:
             return "AI end to end", "Clear rules, low risk, and enough work to justify setup."
-        return "keep with people", "The current workload is below the minimum for full automation."
+        return (
+            "AI drafts, human approves",
+            "The rules are clear, but the workload is below the minimum for full automation.",
+        )
     if rule_based in {"high", "medium"}:
         return "AI drafts, human approves", "AI can prepare a draft and a person can check it."
-    return "keep with people", "There are too few clear rules for a reliable AI draft."
+    return KEEP_WITH_PEOPLE, "There are too few clear rules for a reliable AI draft."
 
 
 def read_requests(csv_path):
@@ -93,7 +97,7 @@ def render_report(requests):
     first = [
         index for index, request in enumerate(requests)
         if request.risk == "low" and request.hours > 0
-        and request.recommendation != "keep with people"
+        and request.recommendation != KEEP_WITH_PEOPLE
     ][:FIRST_VERSION_LIMIT]
 
     lines = [
@@ -118,12 +122,20 @@ def render_report(requests):
     if not first:
         lines.append("No low-risk changes to pilot.")
 
-    lines.extend(["", "### Later", ""])
+    lines.extend(["", "### Later changes", ""])
     later = [
         f"- {markdown_name(request.name)} - {request.recommendation}"
-        for index, request in enumerate(requests) if index not in first
+        for index, request in enumerate(requests)
+        if index not in first and request.recommendation != KEEP_WITH_PEOPLE
     ]
-    lines.extend(later or ["No remaining request types."])
+    lines.extend(later or ["No later changes."])
+
+    lines.extend(["", "### No change planned", ""])
+    no_change = [
+        f"- {markdown_name(request.name)}" for request in requests
+        if request.recommendation == KEEP_WITH_PEOPLE
+    ]
+    lines.extend(no_change or ["No request types in this group."])
 
     lines.extend([
         "", "## What to track", "",
