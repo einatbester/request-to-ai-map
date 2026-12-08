@@ -29,7 +29,8 @@ See the [full sample report](example_output.md).
 I ran the script on the invented People Ops CSV and compared the recommendations with my own judgement.
 
 - I agree with moving leave balance questions to self-service. This low-risk request takes 20 hours per month today, so it has room for meaningful time savings.
-- I would move policy acknowledgements to self-service. The sample marks self-service as unavailable, which sends the request to the other rules. At 7.50 hours per month it falls below the threshold for end-to-end AI, so the script keeps it with people.
+- I disagreed with keeping policy acknowledgements with people. In the first sample, self-service was marked unavailable and the workload was below the threshold for full automation. I updated the sample to reflect my assumption that employees can acknowledge policies directly. The existing rule now recommends self-service.
+- I raised the minimum workload for end-to-end AI from 10 to 20 hours per month to focus full automation on larger workloads. Onboarding checklists (18 hours per month) move to keep with people. Employment certificates (20 hours per month) still qualify.
 
 ## Agent, MCP and skill in plain words
 

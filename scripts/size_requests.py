@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 
-AI_END_TO_END_MIN_HOURS = 10
+AI_END_TO_END_MIN_HOURS = 20
 FIRST_VERSION_LIMIT = 3
 
 LEVELS = {"low", "medium", "high"}
