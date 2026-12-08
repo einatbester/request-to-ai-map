@@ -1,0 +1,33 @@
+# Request to AI map
+
+Turn a CSV of recurring team requests into a Markdown report of current workload.
+Get one recommendation per request type based on rules, judgement, risk, and self-service.
+Use the roadmap and baseline to choose a pilot and measure what changes.
+
+## How to run it
+
+From the repository folder, run this with Python 3. It uses only the Python standard library.
+
+```text
+python scripts/size_requests.py sample_data/people_ops_requests.csv
+```
+
+On Windows, use `py -3` in place of `python` if needed.
+
+For Claude Code, copy the folder to `~/.claude/skills/request-to-ai-map/` so that `SKILL.md` is directly inside it. Open Claude Code and enter `/request-to-ai-map` to run the included sample. To use your own CSV, enter `/request-to-ai-map path/to/requests.csv`.
+
+The columns are `request_type`, `monthly_volume`, `avg_minutes`, `rule_based`, `needs_judgement`, `risk_if_wrong`, and `self_service_possible`. Use a whole number for monthly volume and a number for average minutes. Both can be zero. Use `high`, `medium`, or `low` for rule-based work and risk, and `yes` or `no` for judgement and self-service.
+
+## Example output
+
+The sample uses invented People Ops request types. The script prints a workload table, the first-version and later roadmap, and instructions for comparing the before and after measures.
+
+## Agent, MCP and skill in plain words
+
+- **Agent** - An agent is a model that plans and uses tools in a loop to reach a goal. It can check the result of one step and decide what to do next.
+- **MCP** - MCP is a standard plug that lets an AI app use another system's data or actions. For example, it can let the app look up a request in a ticketing system.
+- **Skill** - A skill is a folder of instructions and scripts Claude loads when the task needs it. This skill tells Claude how to run the workload script and present the report.
+
+## Where this came from
+
+I built this around a pattern from operations work - moving managed requests to self-service and measuring the time saved.

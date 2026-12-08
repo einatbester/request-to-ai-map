@@ -1,0 +1,13 @@
+request_type,monthly_volume,avg_minutes,rule_based,needs_judgement,risk_if_wrong,self_service_possible
+Employment certificates,150,8,high,no,low,no
+Address changes,180,4,high,no,low,yes
+Payroll questions,100,15,medium,yes,medium,no
+Leave balance questions,240,5,high,no,low,yes
+Onboarding checklists,90,12,high,no,low,no
+Contract changes,30,40,medium,yes,high,no
+Visa letters,20,30,medium,yes,high,no
+Benefits questions,130,10,medium,yes,low,no
+Policy acknowledgements,90,5,high,no,low,no
+Corrections to personal records,28,12,high,no,medium,no
+Workplace accommodation requests,14,55,low,yes,high,no
+Role and team directory questions,64,5,high,no,low,yes
