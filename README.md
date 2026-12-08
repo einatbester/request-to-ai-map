@@ -14,13 +14,13 @@ python scripts/size_requests.py sample_data/people_ops_requests.csv
 
 On Windows, use `py -3` in place of `python` if needed.
 
-For Claude Code, copy the folder to `~/.claude/skills/request-to-ai-map/` so that `SKILL.md` is directly inside it. Open Claude Code and enter `/request-to-ai-map` to run the included sample. To use your own CSV, enter `/request-to-ai-map path/to/requests.csv`.
+For Claude Code, copy the folder to `~/.claude/skills/request-to-ai-map/` so that `SKILL.md` is directly inside it. Open Claude Code and enter `/request-to-ai-map` to run the included sample. To use your own CSV, enter `/request-to-ai-map "C:/path/to/your.csv"`.
 
 The columns are `request_type`, `monthly_volume`, `avg_minutes`, `rule_based`, `needs_judgement`, `risk_if_wrong`, and `self_service_possible`. Use a whole number for monthly volume and a number for average minutes. Both can be zero. Use `high`, `medium`, or `low` for rule-based work and risk, and `yes` or `no` for judgement and self-service.
 
 ## Example output
 
-The sample uses invented People Ops request types. The script prints a workload table, the first-version and later roadmap, and instructions for comparing the before and after measures.
+The sample uses invented People Ops request types. The script prints a workload table, the roadmap with first-version changes, later changes, and requests that stay with people, and instructions for comparing the before and after measures.
 
 See the [full sample report](example_output.md).
 
@@ -30,7 +30,7 @@ I ran the script on the invented People Ops CSV and compared the recommendations
 
 - I agree with moving leave balance questions to self-service. This low-risk request takes 20 hours per month today, so it has room for meaningful time savings.
 - I disagreed with keeping policy acknowledgements with people. In the first sample, self-service was marked unavailable and the workload was below the threshold for full automation. I updated the sample to reflect my assumption that employees can acknowledge policies directly. The existing rule now recommends self-service.
-- I raised the minimum workload for end-to-end AI from 10 to 20 hours per month to focus full automation on larger workloads. Onboarding checklists (18 hours per month) move to keep with people. Employment certificates (20 hours per month) still qualify.
+- I raised the minimum workload for end-to-end AI from 10 to 20 hours per month to focus full automation on larger workloads. Employment certificates (20 hours per month) still qualify. For onboarding checklists (18 hours per month), the sample rules are clear and self-service is unavailable. The updated rule recommends AI drafting with human approval.
 
 ## Agent, MCP and skill in plain words
 
