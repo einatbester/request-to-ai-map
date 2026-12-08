@@ -9,11 +9,11 @@ The numbers come from `scripts/size_requests.py`.
 | Employment certificates | 20.00 | 8 | low | AI end to end | Clear rules, low risk, and enough work to justify setup. |
 | Leave balance questions | 20.00 | 5 | low | move to self-service | Requesters can complete this low-risk task directly. |
 | Contract changes | 20.00 | 40 | high | keep with people | A mistake would have serious consequences. |
-| Onboarding checklists | 18.00 | 12 | low | AI end to end | Clear rules, low risk, and enough work to justify setup. |
+| Onboarding checklists | 18.00 | 12 | low | keep with people | The current workload is below the minimum for full automation. |
 | Workplace accommodation requests | 12.83 | 55 | high | keep with people | A mistake would have serious consequences. |
 | Address changes | 12.00 | 4 | low | move to self-service | Requesters can complete this low-risk task directly. |
 | Visa letters | 10.00 | 30 | high | keep with people | A mistake would have serious consequences. |
-| Policy acknowledgements | 7.50 | 5 | low | keep with people | The current workload is below the minimum for full automation. |
+| Policy acknowledgements | 7.50 | 5 | low | move to self-service | Requesters can complete this low-risk task directly. |
 | Corrections to personal records | 5.60 | 12 | medium | AI drafts, human approves | AI can prepare a draft and a person can check it. |
 | Role and team directory questions | 5.33 | 5 | low | move to self-service | Requesters can complete this low-risk task directly. |
 
@@ -31,11 +31,11 @@ Start with the largest low-risk workloads that have a change to pilot.
 
 - Payroll questions - AI drafts, human approves
 - Contract changes - keep with people
-- Onboarding checklists - AI end to end
+- Onboarding checklists - keep with people
 - Workplace accommodation requests - keep with people
 - Address changes - move to self-service
 - Visa letters - keep with people
-- Policy acknowledgements - keep with people
+- Policy acknowledgements - move to self-service
 - Corrections to personal records - AI drafts, human approves
 - Role and team directory questions - move to self-service
 
